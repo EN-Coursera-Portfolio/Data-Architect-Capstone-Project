@@ -1,0 +1,8 @@
+Migration Activity Log: RDBMS (MySQL) -> NoSQL (MongoDB)
+Start Time: 2026-05-27 12:00:00
+Source Table: ProductCatalog
+Target Collection: Products
+Total Records Processed: 50
+Total Documents Successfully Migrated: 50
+Validation Status: PASSED
+Migration Duration: 4.2 seconds

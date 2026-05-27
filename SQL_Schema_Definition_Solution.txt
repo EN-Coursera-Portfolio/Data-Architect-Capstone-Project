@@ -1,0 +1,67 @@
+-- FutureMart Database Schema Definition
+-- Author: Coursera Learner (EN)
+
+-- Drop tables if they exist
+DROP TABLE IF EXISTS Inventory;
+DROP TABLE IF EXISTS FulfillmentCenter;
+DROP TABLE IF EXISTS OrderItem;
+DROP TABLE IF EXISTS CustomerOrder;
+DROP TABLE IF EXISTS Product;
+DROP TABLE IF EXISTS Customer;
+
+-- Create Customer Table
+CREATE TABLE Customer (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Phone VARCHAR(20),
+    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create Product Table
+CREATE TABLE Product (
+    ProductID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Category VARCHAR(50) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL CHECK (Price >= 0),
+    Description TEXT
+);
+
+-- Create CustomerOrder Table (with PurchaseMode constraint)
+CREATE TABLE CustomerOrder (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10, 2) NOT NULL CHECK (TotalAmount >= 0),
+    PurchaseMode VARCHAR(20) NOT NULL CHECK (PurchaseMode IN ('Web', 'App', 'In-Store')),
+    FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID) ON DELETE CASCADE
+);
+
+-- Create OrderItem Table
+CREATE TABLE OrderItem (
+    OrderItemID INT PRIMARY KEY,
+    OrderID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL CHECK (Quantity > 0),
+    UnitPrice DECIMAL(10, 2) NOT NULL CHECK (UnitPrice >= 0),
+    FOREIGN KEY (OrderID) REFERENCES CustomerOrder(OrderID) ON DELETE CASCADE,
+    FOREIGN KEY (ProductID) REFERENCES Product(ProductID) ON DELETE CASCADE
+);
+
+-- Create FulfillmentCenter Table
+CREATE TABLE FulfillmentCenter (
+    CenterID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Location VARCHAR(150) NOT NULL
+);
+
+-- Create Inventory Table
+CREATE TABLE Inventory (
+    InventoryID INT PRIMARY KEY,
+    ProductID INT NOT NULL,
+    CenterID INT NOT NULL,
+    StockLevel INT NOT NULL CHECK (StockLevel >= 0),
+    LastUpdated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (ProductID) REFERENCES Product(ProductID) ON DELETE CASCADE,
+    FOREIGN KEY (CenterID) REFERENCES FulfillmentCenter(CenterID) ON DELETE CASCADE
+);

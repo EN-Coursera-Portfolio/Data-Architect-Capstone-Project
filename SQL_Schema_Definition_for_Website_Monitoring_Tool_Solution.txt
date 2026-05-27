@@ -1,0 +1,61 @@
+-- Website Monitoring Tool Star Schema Definition
+-- Author: Coursera Learner (EN)
+
+-- Drop tables if they exist
+DROP TABLE IF EXISTS FactWebMonitoring;
+DROP TABLE IF EXISTS DimPage;
+DROP TABLE IF EXISTS DimGeo;
+DROP TABLE IF EXISTS DimDevice;
+DROP TABLE IF EXISTS DimDate;
+
+-- Create DimDate Table
+CREATE TABLE DimDate (
+    DateKey INT PRIMARY KEY,
+    FullDate DATE NOT NULL,
+    Day INT NOT NULL,
+    Month INT NOT NULL,
+    Year INT NOT NULL,
+    Quarter INT NOT NULL,
+    IsWeekend BOOLEAN NOT NULL
+);
+
+-- Create DimDevice Table
+CREATE TABLE DimDevice (
+    DeviceKey INT PRIMARY KEY,
+    DeviceType VARCHAR(50) NOT NULL,
+    OS VARCHAR(50) NOT NULL,
+    Browser VARCHAR(50) NOT NULL
+);
+
+-- Create DimGeo Table
+CREATE TABLE DimGeo (
+    GeoKey INT PRIMARY KEY,
+    Country VARCHAR(100) NOT NULL,
+    Region VARCHAR(100) NOT NULL,
+    City VARCHAR(100) NOT NULL
+);
+
+-- Create DimPage Table
+CREATE TABLE DimPage (
+    PageKey INT PRIMARY KEY,
+    URL VARCHAR(255) NOT NULL,
+    Title VARCHAR(150),
+    Domain VARCHAR(100) NOT NULL
+);
+
+-- Create FactWebMonitoring Table (Optimized for Daily reporting)
+CREATE TABLE FactWebMonitoring (
+    FactKey INT PRIMARY KEY,
+    DateKey INT NOT NULL REFERENCES DimDate(DateKey),
+    DeviceKey INT NOT NULL REFERENCES DimDevice(DeviceKey),
+    GeoKey INT NOT NULL REFERENCES DimGeo(GeoKey),
+    PageKey INT NOT NULL REFERENCES DimPage(PageKey),
+    PageLoadTimeMs INT NOT NULL CHECK (PageLoadTimeMs >= 0),
+    StatusCode INT NOT NULL,
+    IsSuccess BOOLEAN NOT NULL,
+    BytesTransferred INT CHECK (BytesTransferred >= 0),
+    FOREIGN KEY (DateKey) REFERENCES DimDate(DateKey),
+    FOREIGN KEY (DeviceKey) REFERENCES DimDevice(DeviceKey),
+    FOREIGN KEY (GeoKey) REFERENCES DimGeo(GeoKey),
+    FOREIGN KEY (PageKey) REFERENCES DimPage(PageKey)
+);

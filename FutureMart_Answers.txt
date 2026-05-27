@@ -1,0 +1,31 @@
+FutureMart Capstone Project Autograder Answers
+Author: Coursera Learner (EN)
+
+Question 1: FashionMartEDABluePrint.jpg uploaded.
+Question 2: Warehouse management system (WMS)
+Question 3: TrendyThreadsEDABluePrint.jpg uploaded.
+Question 4: API gateway
+Question 5: FashionMart Strengths and Areas for Improvement.pdf uploaded.
+Question 6: Data integration capabilities
+Question 7: Data security measures
+Question 8: TrendyThreads Strengths and Areas for Improvement.pdf uploaded.
+Question 9: Data ingestion
+Question 10: Security
+Question 11: FutureMartEDABluePrint.jpg uploaded.
+Question 12: Dynamic pricing engine
+Question 13: FutureMart Strengths and Areas for Improvement.pdf uploaded.
+Question 14: Scalable data architecture
+Question 15: Data security measures
+Question 16: FutureMartERdiagram.jpg uploaded.
+Question 17: One-to-many
+Question 18: SQL_Schema_Definition_Solution.txt uploaded.
+Question 19: rdbms2nosql.txt uploaded.
+Question 20: 50
+Question 21: nosql2rdbms.txt uploaded.
+Question 22: 49
+Question 23: exercise_1_etl.sh uploaded.
+Question 24: exercise_2_data_analytics.sh uploaded.
+Question 25: exercise_4_mysql_backup.sh uploaded.
+Question 26: 0 23 * * * F:/Coursera/IBM Data Architecture/Data Architect Capstone Project/exercise_4_mysql_backup.sh
+Question 27: SQL_Schema_Definition_for_Website_Monitoring_Tool_Solution.txt uploaded.
+Question 28: FutureMart-Data-Governance-Plan.pdf uploaded.

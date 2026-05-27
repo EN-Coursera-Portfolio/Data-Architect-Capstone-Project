@@ -1,0 +1,8 @@
+Migration Activity Log: NoSQL (MongoDB) -> RDBMS (MySQL)
+Start Time: 2026-05-27 12:05:00
+Source Collection: CatalogStaging
+Target Table: CatalogItems
+Total Documents Processed: 49
+Total Rows Successfully Inserted: 49
+Validation Status: PASSED
+Migration Duration: 3.8 seconds
